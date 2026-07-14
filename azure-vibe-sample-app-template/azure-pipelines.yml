@@ -1,0 +1,35 @@
+# ================================================================
+# Pipeline 2: Deploy Code (extends centralized template)
+# ================================================================
+# This file just references the master pipeline template.
+# All deploy logic lives in azure-vibe-pipeline-template repo.
+#
+# To customize for your app:
+#   - DON'T modify this file (it's intentionally minimal)
+#   - DO update apps.json for env vars + secret mappings
+#   - DO use parameters below for app-specific overrides
+# ================================================================
+
+trigger:
+  branches:
+    include:
+      - main
+
+pr: none
+
+resources:
+  repositories:
+  - repository: pipeline-templates
+    type: github                            # use 'git' if Azure Repos
+    name: venkatanaveenrk/azure-vibe-pipeline-template  # ← REQUIRED: change to your org/repo
+    ref: refs/heads/main                    # or pin to refs/tags/v1.0.0
+    endpoint: 'github-connection'           # ← REQUIRED: your Azure DevOps GitHub service connection name
+
+extends:
+  template: templates/deploy-app.yml@pipeline-templates
+
+  # Optional per-app overrides (uncomment if needed):
+  # parameters:
+  #   stagingHealthCheckTimeout: 120        # for slow-starting apps
+  #   stagingHealthCheckMaxAttempts: 15
+  #   enableSecurityScan: true

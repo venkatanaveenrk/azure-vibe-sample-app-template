@@ -1,0 +1,15 @@
+{
+  "_comment": "App configuration. The web app name is automatically derived from the repo name.",
+
+  "port": 3000,
+
+  "envVars": {
+    "NODE_ENV": "production",
+    "LOG_LEVEL": "info",
+    "API_VERSION": "v1"
+  },
+
+  "secretMappings": {
+    "DB_CONNECTION": "DB-CONNECTION"
+  }
+}
